@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Reel Uploader – sign-in finished</title>
+<style>body{font:17px/1.6 -apple-system,system-ui,sans-serif;max-width:640px;margin:60px auto;padding:0 20px;color:#222}
+textarea{width:100%;height:110px;font:13px ui-monospace,monospace;padding:8px}button{font:inherit;padding:8px 16px;margin-top:8px}</style></head>
+<body>
+<h1>Almost done</h1>
+<p>Copy this whole address and paste it into Reel Uploader's Connect box. Nothing is sent anywhere from this page.</p>
+<textarea id="u" readonly aria-label="Address to paste into Reel Uploader"></textarea>
+<button id="c">Copy</button> <span id="s" role="status"></span>
+<script>
+const u = document.getElementById("u"); u.value = location.href;
+document.getElementById("c").onclick = async () => {
+  try { await navigator.clipboard.writeText(u.value); document.getElementById("s").textContent = "Copied"; }
+  catch { u.select(); document.getElementById("s").textContent = "Press ⌘C"; }
+};
+</script>
+</body></html>
